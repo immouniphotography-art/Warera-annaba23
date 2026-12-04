@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة SDTOUN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#EDF0F2;--sf:#FFFFFF;--ink:#16222E;--mu:#5B6B79;--ln:#D3DAE0;--ac:#0F6E73;--ac2:#DCEFF0;--wr:#8A5300;--wr2:#FBEBD0;--dg:#B3372E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F161C;--sf:#17212A;--ink:#E6ECF0;--mu:#93A3B0;--ln:#26343F;--ac:#4FC3C8;--ac2:#163A3D;--wr:#E0A03A;--wr2:#3A2C12;--dg:#E5736A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F161C;--sf:#17212A;--ink:#E6ECF0;--mu:#93A3B0;--ln:#26343F;--ac:#4FC3C8;--ac2:#163A3D;--wr:#E0A03A;--wr2:#3A2C12;--dg:#E5736A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:5.5rem;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--ln);padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+h1{font-size:1.15rem;margin:0;font-weight:700}
+h2{font-size:1rem;margin:0 0 .6rem;font-weight:700}
+main{max-width:640px;margin:0 auto;padding:1rem}
+section{margin-bottom:1.75rem}
+.chip{display:inline-block;font-size:.8rem;font-weight:600;padding:.1rem .6rem;border-radius:99px;background:var(--ac2);color:var(--ac);white-space:nowrap}
+.chip.wr{background:var(--wr2);color:var(--wr)}
+.chip.dg{background:var(--wr2);color:var(--dg)}
+.note{font-size:.88rem;color:var(--mu);margin:.25rem 0 0}
+.stat{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln)}
+.stat div{padding:.7rem 0;border-bottom:1px solid var(--ln)}
+.stat div:nth-child(odd){padding-inline-end:1rem;border-inline-end:1px solid var(--ln)}
+.stat div:nth-child(even){padding-inline-start:1rem}
+.stat dt{font-size:.85rem;color:var(--mu)}
+.stat dd{margin:0;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.rank{display:grid;gap:.7rem}
+.rank .r{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;align-items:baseline}
+.rank .bar{grid-column:1/-1;height:.9rem;background:var(--ln);border-radius:2px;overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--ac)}
+.rank b{font-weight:600}
+.rank span{font-variant-numeric:tabular-nums;color:var(--mu);font-size:.9rem}
+.hist{display:flex;align-items:flex-end;gap:.35rem;height:9rem;padding-top:.5rem;border-bottom:1px solid var(--ln)}
+.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.hist i{display:block;width:100%;background:var(--ac);border-radius:2px 2px 0 0;min-height:2px}
+.hist small{font-size:.7rem;color:var(--mu);font-variant-numeric:tabular-nums}
+.axis{display:flex;gap:.35rem;margin-top:.3rem}
+.axis small{flex:1;text-align:center;font-size:.7rem;color:var(--mu);direction:ltr}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem}
+.ctl input{grid-column:1/-1}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:.6rem .75rem;min-height:44px;width:100%}
+textarea{min-height:9rem;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
+:is(input,select,textarea,button,summary):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:var(--sf);border:0;border-radius:8px;padding:.6rem 1rem;min-height:44px;font-weight:600;cursor:pointer}
+:root:not([data-theme="light"]) .btn{color:#06292B}
+.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ln)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.7rem 0;min-height:48px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .n{font-weight:600}
+summary .s{font-size:.85rem;color:var(--mu)}
+summary .d{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+details[open] summary .d{color:var(--ac)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem;padding:0 0 .8rem;font-size:.9rem}
+.det dt{color:var(--mu);font-size:.8rem}
+.det dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.err{color:var(--dg);font-size:.9rem;margin-top:.5rem}
+.ok{color:var(--ac);font-size:.9rem;margin-top:.5rem}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:block;text-align:center;padding:.8rem .25rem;min-height:48px;color:var(--mu);text-decoration:none;font-weight:600;border-top:3px solid transparent}
+nav a[aria-current="page"]{color:var(--ac);border-top-color:var(--ac)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.rank .bar i,.hist i{transition:width .4s,height .4s}}
+</style>
+</head>
+<body>
+<header><h1>لوحة SDTOUN</h1><span id="src" class="chip wr"></span><button class="btn alt" id="refresh" style="min-height:40px;padding:.3rem .8rem">تحديث</button></header>
+<main>
+  <section id="overview">
+    <p class="note" id="fresh"></p>
+    <h2 style="margin-top:1rem">الملخص</h2>
+    <dl class="stat" id="kpi"></dl>
+    <h2 style="margin-top:1.75rem">الأعلى ضرراً</h2>
+    <div class="rank" id="top"></div>
+    <h2 style="margin-top:1.75rem">توزيع المستويات</h2>
+    <div class="hist" id="hist"></div><div class="axis" id="axis"></div>
+  </section>
+
+  <section id="players" hidden>
+    <div class="ctl">
+      <input id="q" type="search" placeholder="ابحث باسم اللاعب" aria-label="بحث باسم اللاعب">
+      <select id="cty" aria-label="الدولة"></select>
+      <select id="sort" aria-label="الترتيب">
+        <option value="totalDamage">الأعلى ضرراً</option>
+        <option value="level">الأعلى مستوى</option>
+        <option value="totalWealth">الأعلى ثروة</option>
+        <option value="worksCount">الأكثر أعمالاً</option>
+        <option value="totalXp">الأعلى خبرة</option>
+      </select>
+    </div>
+    <p class="note" id="cnt"></p>
+    <div id="list"></div>
+    <div class="row"><button class="btn alt" id="more" hidden>عرض المزيد</button></div>
+  </section>
+
+  <section id="data" hidden>
+    <h2>تحميل يدوي (احتياطي)</h2>
+    <p class="note">تتصل الصفحة تلقائياً بـ <bdi dir="ltr">/api/v1</bdi> على نفس النطاق عند الفتح وعند الضغط على تحديث. إن فشل الاتصال يمكنك لصق استجابة players أو dashboard أو data-status يدوياً.</p>
+    <textarea id="paste" placeholder='{"data": [...]}' aria-label="استجابة JSON"></textarea>
+    <div class="row">
+      <button class="btn" id="load">تحميل البيانات</button>
+      <button class="btn alt" id="pick">اختيار ملف JSON</button>
+      <button class="btn alt" id="reset">العودة للبيانات التجريبية</button>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <div id="msg" role="status"></div>
+    <p class="note" style="margin-top:1rem">البيانات المحمّلة تبقى في متصفحك فقط ولا تُحفظ، وتختفي عند إغلاق الصفحة. هذه الصفحة خاصة بك حتى تشاركها.</p>
+    <h2 style="margin-top:1.5rem">حالة المصدر</h2>
+    <div id="status"><p class="note">لم تُحمَّل استجابة data-status بعد.</p></div>
+  </section>
+</main>
+<nav aria-label="التنقل">
+  <a href="#overview" data-t="overview">نظرة عامة</a>
+  <a href="#players" data-t="players">اللاعبون</a>
+  <a href="#data" data-t="data">البيانات</a>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const nc=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1});
+const nf=new Intl.NumberFormat('en');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FR={fresh:'حديثة',stale:'قديمة',unknown:'غير معروفة'};
+const val=(v,f)=>v==null?'—':(f||nf.format)(v);
+
+function demo(){
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const cs=['أ','ب','ج','د','هـ','و'],now=Date.now();
+  return Array.from({length:64},(_,i)=>{
+    const lv=Math.max(1,Math.round(5+r()*r()*55+r()*8));
+    return{id:'demo-'+String(i+1).padStart(3,'0'),username:'Player-'+String(i+1).padStart(3,'0'),
+      country:'دولة '+cs[Math.floor(r()*cs.length)],level:lv,militaryRank:Math.floor(lv/8)+1,
+      totalDamage:Math.round(Math.pow(lv,1.6)*(200+r()*900)),totalWealth:Math.round(r()*r()*9e6)/100,
+      worksCount:Math.round(r()*400),totalXp:Math.round(lv*lv*35*(.8+r()*.4)),
+      observedAt:new Date(now-r()*36e5*30).toISOString(),dataFreshness:r()>.2?'fresh':'stale'};
+  });
+}
+const S={players:[],agg:null,status:null,src:'none',shown:30};
+
+function norm(p){
+  const n=v=>v==null||v===''||isNaN(Number(v))?null:Number(v);
+  return{id:String(p.id==null?'':p.id),username:p.username||'—',country:p.country||null,level:n(p.level),
+    militaryRank:n(p.militaryRank),totalDamage:n(p.totalDamage),totalWealth:n(p.totalWealth),
+    worksCount:n(p.worksCount),totalXp:n(p.totalXp),observedAt:p.observedAt||null,
+    sourceUpdatedAt:p.sourceUpdatedAt||null,dataFreshness:p.dataFreshness||'unknown'};
+}
+function ago(iso){
+  if(!iso)return 'غير متاح';
+  const h=(Date.now()-new Date(iso))/36e5;
+  if(isNaN(h))return 'غير متاح';
+  if(h<1)return 'قبل أقل من ساعة';
+  if(h<48)return 'قبل '+Math.round(h)+' ساعة';
+  return 'قبل '+Math.round(h/24)+' يوم';
+}
+const sum=(a,k)=>a.reduce((t,p)=>t+(p[k]||0),0);
+
+function renderOverview(){
+  const P=S.players,a=S.agg;
+  const cnt=a?a.playersCount:P.length;
+  const lv=P.filter(p=>p.level!=null);
+  const avg=a?a.averageLevel:(lv.length?sum(lv,'level')/lv.length:null);
+  const dmg=a?a.totalDamage:sum(P,'totalDamage');
+  const wl=a?a.totalWealth:sum(P,'totalWealth');
+  const wk=a?a.totalWorks:sum(P,'worksCount');
+  $('#kpi').innerHTML=[['اللاعبون',val(cnt)],['متوسط المستوى',avg==null?'—':avg.toFixed(1)],
+    ['إجمالي الضرر',val(dmg,nc.format)],['إجمالي الثروة',val(wl,nc.format)],['إجمالي الأعمال',val(wk)]]
+    .map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('');
+  const last=P.map(p=>p.observedAt).filter(Boolean).sort().pop();
+  const stale=P.filter(p=>p.dataFreshness==='stale').length;
+  $('#fresh').innerHTML='آخر رصد: '+ago(last)+(stale?' <span class="chip wr">'+stale+' سجل قديم</span>':'');
+  const top=[...P].sort((x,y)=>(y.totalDamage||0)-(x.totalDamage||0)).slice(0,5);
+  const mx=Math.max(1,...top.map(p=>p.totalDamage||0));
+  $('#top').innerHTML=top.length?top.map(p=>'<div class="r"><b><bdi>'+esc(p.username)+'</bdi></b><span>'+val(p.totalDamage,nc.format)+'</span><div class="bar"><i style="width:'+Math.round((p.totalDamage||0)/mx*100)+'%"></i></div></div>').join(''):'<p class="note">لا توجد بيانات. حمّل استجابة من تبويب البيانات.</p>';
+  const b={};lv.forEach(p=>{const k=Math.floor(p.level/10)*10;b[k]=(b[k]||0)+1});
+  const ks=Object.keys(b).map(Number).sort((x,y)=>x-y),m=Math.max(1,...Object.values(b));
+  $('#hist').innerHTML=ks.map(k=>'<div><small>'+b[k]+'</small><i style="height:'+Math.round(b[k]/m*85)+'%"></i></div>').join('');
+  $('#axis').innerHTML=ks.map(k=>'<small>'+k+'+</small>').join('');
+}
+
+function renderSource(){
+  const c=$('#src');
+  c.textContent={demo:'بيانات تجريبية',live:'مباشر من API',none:'جارٍ التحميل'}[S.src]||'بيانات محمّلة';
+  c.className='chip '+(S.src==='live'?'':'wr');
+}
+
+function fillCountries(){
+  const cs=[...new Set(S.players.map(p=>p.country).filter(Boolean))].sort();
+  $('#cty').innerHTML='<option value="">كل الدول</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join('');
+}
+
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),c=$('#cty').value,k=$('#sort').value;
+  const L=S.players.filter(p=>(!q||p.username.toLowerCase().includes(q))&&(!c||p.country===c))
+    .sort((x,y)=>(y[k]||0)-(x[k]||0));
+  $('#cnt').textContent=L.length+' لاعب';
+  $('#list').innerHTML=L.slice(0,S.shown).map(p=>'<details><summary><div><div class="n"><bdi>'+esc(p.username)+'</bdi></div><div class="s">'+esc(p.country||'بلا دولة')+' – مستوى '+val(p.level)+'</div></div><div class="d">'+val(p[k],k==='level'?nf.format:nc.format)+'</div></summary><dl class="det">'
+    +[['المستوى',val(p.level)],['الرتبة العسكرية',val(p.militaryRank)],['الضرر',val(p.totalDamage)],['الثروة',val(p.totalWealth)],['الأعمال',val(p.worksCount)],['الخبرة',val(p.totalXp)],['آخر رصد',ago(p.observedAt)],['حالة البيانات',FR[p.dataFreshness]||FR.unknown],['المعرّف','<bdi dir="ltr">'+esc(p.id)+'</bdi>']]
+      .map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl></details>').join('');
+  $('#more').hidden=L.length<=S.shown;
+}
+
+function renderStatus(){
+  const s=S.status;if(!s)return;
+  const pub={available:'متاح',degraded:'متدهور',unavailable:'غير متاح'};
+  const rows=(s.sourceBreakdown||[]).map(r=>'<details><summary><div><div class="n"><bdi dir="ltr">'+esc(r.source)+'</bdi></div><div class="s">الحالة: '+esc(r.status)+'</div></div><div class="d">'+val(r.recordsAccepted)+' مقبول</div></summary><dl class="det"><div><dt>مرفوض</dt><dd>'+val(r.recordsRejected)+'</dd></div><div><dt>آخر نجاح</dt><dd>'+ago(r.lastSuccessAt)+'</dd></div></dl></details>').join('');
+  $('#status').innerHTML='<dl class="stat"><div><dt>النشر</dt><dd>'+(pub[s.publicationStatus]||'—')+'</dd></div><div><dt>حداثة البيانات</dt><dd>'+(FR[s.freshness]||'—')+'</dd></div></dl><p class="note">آخر استيراد ناجح: '+ago(s.lastSuccessfulImport)+'</p>'+rows;
+}
+
+function ingest(txt){
+  const j=JSON.parse(txt);
+  const d=j&&j.data!==undefined?j.data:j;
+  if(Array.isArray(d)){S.players=d.map(norm);S.agg=null;S.src='live';return 'تم تحميل '+d.length+' لاعب.';}
+  if(d&&Array.isArray(d.topPlayersByDamage)){
+    S.agg=d;
+    if(S.src==='demo'){S.players=d.topPlayersByDamage.map(norm);S.src='live';}
+    return 'تم تحميل ملخص اللوحة.';
+  }
+  if(d&&(d.freshness||d.publicationStatus)){S.status=d;renderStatus();return 'تم تحميل حالة المصدر.';}
+  throw new Error('shape');
+}
+function refresh(){S.shown=30;renderSource();renderOverview();fillCountries();renderList();}
+function load(txt){
+  const m=$('#msg');
+  try{m.className='ok';m.textContent=ingest(txt);refresh();}
+  catch(e){m.className='err';m.textContent=e.message==='shape'?'الشكل غير معروف. الصق استجابة players أو dashboard أو data-status كما تظهر من API.':'تعذّرت قراءة JSON. تأكد من نسخ الاستجابة كاملة.';}
+}
+
+$('#load').onclick=()=>load($('#paste').value);
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{$('#paste').value='';load(r.result)};r.readAsText(f);e.target.value='';
+};
+const API=location.pathname.replace(/[^\/]*$/,'')+'api/v1';
+async function get(p){const r=await fetch(API+p,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+async function live(){
+  const m=$('#msg');m.className='note';m.textContent='جارٍ التحديث…';
+  try{
+    const[d,st]=await Promise.all([get('/dashboard'),get('/data-status')]);
+    let all=[],page=1,pages=1;
+    do{const j=await get('/players?pageSize=100&page='+page);all=all.concat(j.data.map(norm));pages=j.pagination.totalPages;page++;}while(page<=pages&&page<=20);
+    S.players=all;S.agg=d.data;S.status=st.data;S.src='live';
+    m.className=all.length?'ok':'note';
+    m.textContent=all.length?'تم التحديث: '+all.length+' لاعب.':'لا يوجد لاعبون منشورون بعد. السجلات المستوردة تبقى is_public=false حتى تعتمدها.';
+    refresh();renderStatus();
+  }catch(e){
+    if(S.src==='none'){S.players=demo();S.src='demo';refresh();}
+    m.className='err';m.textContent='تعذّر الاتصال بـ API ('+e.message+'). '+(S.src==='demo'?'تُعرض بيانات تجريبية.':'تُعرض آخر بيانات محمّلة.');
+  }
+}
+$('#refresh').onclick=live;
+$('#reset').onclick=()=>{S.players=demo();S.agg=null;S.status=null;S.src='demo';$('#status').innerHTML='<p class="note">لم تُحمَّل استجابة data-status بعد.</p>';$('#msg').textContent='';refresh();};
+['q','cty','sort'].forEach(id=>$('#'+id).addEventListener('input',()=>{S.shown=30;renderList()}));
+$('#more').onclick=()=>{S.shown+=30;renderList()};
+
+function route(){
+  const t=['overview','players','data'].includes(location.hash.slice(1))?location.hash.slice(1):'overview';
+  ['overview','players','data'].forEach(id=>$('#'+id).hidden=id!==t);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+refresh();route();live();
+</script>
+</body>
+</html>
